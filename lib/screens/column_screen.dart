@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/Note.dart';
+import 'IconsListScreen.dart';
 import 'ListViewScreen.dart';
 import 'ListViewSeparatedScreen.dart';
 
@@ -62,11 +63,14 @@ class _ColumnScreenState extends State<ColumnScreen> {
         onAddNote: _addNote,
         onRemoveNote: _removeNote,
       ),
+      SettingsScreen(
+      ),
     ];
 
     return Scaffold(
       body: _screens[_currentIndex],
       bottomNavigationBar: BottomNavigationBar(
+        type: BottomNavigationBarType.fixed,
         currentIndex: _currentIndex,
         onTap: (index) {
           setState(() {
@@ -86,6 +90,11 @@ class _ColumnScreenState extends State<ColumnScreen> {
             icon: Icon(Icons.view_list),
             label: 'ListView.separated',
           ),
+
+            BottomNavigationBarItem(
+              icon: Icon(Icons.settings),
+              label: 'Settings',
+            ),
         ],
       ),
     );
